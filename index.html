@@ -128,6 +128,24 @@ function newChat(){
  welcome.innerHTML="<div class='big'>✨</div><h2>ښه راغلاست!</h2><p>خپله نوې پوښتنه ولیکئ.</p>";
  chat.appendChild(welcome);
 }
-</script>
+</script>const BACKEND_URL = "https://dark-block-1334walizadaai.wwalizada312.workers.dev";
+
+async function askAI(message) {
+  const response = await fetch(BACKEND_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ message })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "ستونزه رامنځته شوه");
+  }
+
+  return data.answer;
+}
 </body>
 </html>
